@@ -1,0 +1,59 @@
+seed: 42
+device: "cuda"
+paths:
+  raw_data_dir: "./datasets/wmt16"
+  processed_dir: "./datasets/wmt16_bpe"
+  bpe_codes_file: "./datasets/wmt16_bpe/bpe.20000"
+  vocab_file: "./datasets/wmt16_bpe/vocab"
+  checkpoint_dir: "./checkpoints/transformer_de_en"
+  log_dir: "./runs/transformer_de_en"
+data:
+  src_lang: "de"
+  tgt_lang: "en"
+  bpe_merge_ops: 20000
+  min_freq: 1
+  max_length: 128
+  special_tokens: {pad_token: "<pad>", bos_token: "<bos>", unk_token: "<unk>", eos_token: "<eos>", pad_idx: 0, bos_idx: 1, unk_idx: 2, eos_idx: 3}
+  add_bos_eos_to_encoder: true
+  batch_length_unit: "token"
+  max_batch_capacity: 2048
+  shuffle_batches: true
+  num_workers: 0
+model:
+  vocab_size: null
+  d_model: 512
+  num_heads: 8
+  num_encoder_layers: 6
+  num_decoder_layers: 6
+  dim_feedforward: 2048
+  dropout: 0.2
+  layer_norm_eps: 1.0e-6
+  norm_first: true
+  qkv_bias: false
+  share_embedding: false
+  max_position_embeddings: 130
+  scale_embedding: true
+  ffn_activation: "relu"
+  ffn_inner_dropout: 0.0
+  attn_dropout: 0.1
+  init_method: "xavier_uniform"
+training:
+  epochs: 100
+  label_smoothing: 0.1
+  optimizer: {lr: 1.0, betas: [0.9, 0.98], eps: 1.0e-9, weight_decay: 1.0e-4}
+  scheduler: {warmup_steps: 4000}
+  max_grad_norm: 1.0
+  amp_dtype: "bf16"
+  grad_accum_steps: 1
+  eval_strategy: "epoch"
+  eval_every_steps: 500
+  save_every_steps: 1000
+  early_stopping: {patience: 10, min_delta: 0.001}
+  resume_from: null
+inference:
+  online_bpe_backend: "subword_nmt"
+  decode_strategy: "greedy"
+  beam_size: 4
+  length_penalty: 0.6
+  max_decode_length: 128
+  eval_batch_size: 16
