@@ -1,0 +1,30 @@
+{
+  "model_name": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "dataset": "FreedomIntelligence/medical-o1-reasoning-SFT (zh, held-out train[-50:])",
+  "num_samples": 50,
+  "max_new_tokens": 768,
+  "decoding": {
+    "do_sample": true,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "repetition_penalty": 1.1
+  },
+  "base_metrics": {
+    "format_compliance_rate": 0.92,
+    "bleu1": 0.16265020140418432,
+    "bleu4": 0.02573519495867416,
+    "rouge1": 0.2554871363289894,
+    "rouge2": 0.06679109656376339,
+    "rougeL": 0.17552974953823344,
+    "naive_split_bleu1": 0.014338976798889659
+  },
+  "qlora_sft_metrics": {
+    "format_compliance_rate": 0.94,
+    "bleu1": 0.2531498559847641,
+    "bleu4": 0.050771372881076415,
+    "rouge1": 0.34946781946190486,
+    "rouge2": 0.10974256766428497,
+    "rougeL": 0.23065885958501636,
+    "naive_split_bleu1": 0.004970217962180727
+  }
+}
