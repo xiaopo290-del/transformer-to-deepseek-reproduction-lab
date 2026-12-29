@@ -1,0 +1,36 @@
+seed: 42
+device: "cuda"
+model_name: "bert-base-uncased"
+paths:
+  train_parquet: "./datasets/sst2/data/train-00000-of-00001.parquet"
+  val_parquet: "./datasets/sst2/data/validation-00000-of-00001.parquet"
+  output_dir: "./outputs"
+  checkpoint_dir: "./checkpoints"
+data:
+  batch_size: 64
+  max_length: 128
+  num_workers: 0
+training:
+  epochs: 3
+  patience: 3
+  amp_dtype: "bf16"
+  max_grad_norm: 1.0
+  warmup_ratio: 0.2
+  weight_decay: 0.01
+  lr_by_method:
+    frozen: 1.0e-3
+    full_ft: 2.0e-5
+    bitfit: 1.0e-4
+    p_tuning: 5.0e-4
+    prefix_tuning: 3.0e-4
+    p_tuning_v2: 3.0e-4
+    lora: 3.0e-4
+    adapter: 3.0e-4
+peft:
+  num_virtual_tokens: 20
+  prefix_projection: true
+  lora_rank: 8
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lora_targets: ["query", "value"]
+  adapter_size: 64
