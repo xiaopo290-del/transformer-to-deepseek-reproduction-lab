@@ -1,0 +1,47 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Model Checkpoints, Weights & Quantized Artifacts
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.gguf
+*.onnx
+*.h5
+checkpoints/
+
+# Raw Datasets, Caches & Experiment Logs
+datasets/
+runs/
+outputs/
+wandb/
+.cache/
+*.parquet
+*.arrow
+*.tar.gz
+*.zip
+*.log
+
+# Environment Variables, Secrets & IDE Files
+.env
+.env.*
+*.key
+*.pem
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
